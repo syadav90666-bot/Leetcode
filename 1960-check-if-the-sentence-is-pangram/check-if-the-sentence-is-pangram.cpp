@@ -3,12 +3,15 @@ public:
     bool checkIfPangram(string sentence) {
         char mp[26]={0};
         int n = sentence.size();
-
-        for(int i=0;i<n;i++) mp[sentence[i]-'a']=1;
-        for(int i=0;i<26;i++){
-            if(mp[i]==0)
-                return false;
+        int count =0;
+       // for(int i=0;i<n;i++) mp[sentence[i]-'a']=1;
+        for(int i=0;i<n;i++){
+            int idx = sentence[i]-'a';
+            if(mp[idx]==0){
+                mp[idx]=1;
+                count++;
+            }
         }
-        return true;
+        return count==26;
     }
 };
